@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dhaka Rider</title>
-<meta name="claude:search" content="A painted-style open world game in a dense Bangladeshi neighbourhood. Walk or drive any vehicle, enter shops, talk to people and make deliveries, with day, night and changing weather.">
+<title>রাজত্ব | RAJOTTO</title>
+<meta name="claude:search" content="RAJOTTO (রাজত্ব) — an open-world game set in a dense Bangladeshi neighbourhood. Walk or drive any vehicle, enter shops, talk to people and make deliveries, with day, night and changing weather.">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 html,body{margin:0;height:100%;overflow:hidden;background:#2e2018;color:#fff;font-family:"Hind Siliguri",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -14,9 +14,36 @@ canvas{display:block}
 #pad{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:end;gap:6px}
 #pad>div:first-child{flex:none}button{font-family:inherit;font-weight:700;font-size:15px;color:#fff;background:#2e2018d9;border:3px solid #fff;border-radius:14px;min-width:52px;height:50px;margin:2px}
 @media(max-width:700px){#pad button{min-width:42px;height:42px;font-size:13px;padding:0 5px;margin:1px;border-width:2px}#bM,#bV,#bH,#bW,#bT,#pad .x{display:none}#say{bottom:190px}}
+
+#rajotto-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,rgba(164,82,35,.24),transparent 48%),linear-gradient(180deg,rgba(5,12,22,.48),rgba(5,9,16,.94));color:#fff;isolation:isolate}
+#rajotto-intro:before{content:"";position:absolute;inset:-12%;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(239,181,105,.14) 49%,transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(199,103,42,.32),transparent 58%);animation:rajotto-sweep 6s ease-in-out infinite alternate}
+#rajotto-intro:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.22}
+#rajotto-intro .ri-content{width:min(92vw,900px);text-align:center;padding:30px 18px;animation:rajotto-rise 1.2s cubic-bezier(.16,1,.3,1) both}
+#rajotto-intro .ri-kicker{font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.42em;color:#efc28b;text-transform:uppercase}
+#rajotto-intro .ri-title{margin:18px 0 4px;font-family:"Hind Siliguri",system-ui,sans-serif;font-size:clamp(58px,13vw,142px);font-weight:700;line-height:1.08;color:#ffe0a8;text-shadow:0 3px 0 #8b4b25,0 8px 28px #000,0 0 42px rgba(235,151,69,.55);animation:rajotto-glow 2.4s ease-in-out infinite alternate}
+#rajotto-intro .ri-brand{font:800 clamp(18px,3vw,30px)/1.4 system-ui,sans-serif;letter-spacing:.34em;color:#f6dfbd;text-shadow:0 3px 15px #000}
+#rajotto-intro .ri-line{width:min(300px,60vw);height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#d59a5c,#fff0cf,#d59a5c,transparent);box-shadow:0 0 18px #d59a5c}
+#rajotto-intro .ri-tag{font:500 clamp(12px,2vw,16px)/1.7 system-ui,sans-serif;letter-spacing:.14em;color:#e8d8c6}
+#rajotto-intro .ri-start{margin-top:34px;padding:14px 30px;min-width:210px;height:auto;border:1px solid #f4d09a;border-radius:3px;background:linear-gradient(135deg,#9b5429,#d99a55);box-shadow:0 0 30px rgba(218,145,73,.32);font-size:16px;letter-spacing:.08em;cursor:pointer;opacity:0;transform:translateY(14px);animation:rajotto-button .8s 4.2s ease forwards}
+#rajotto-intro .ri-skip{position:absolute;right:22px;top:20px;height:auto;min-width:0;padding:8px 14px;border:1px solid #ffffff55;border-radius:3px;background:#09132199;font-size:12px;letter-spacing:.12em;cursor:pointer}
+#rajotto-intro .ri-bottom{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#d8c4aa88;font:10px system-ui,sans-serif;letter-spacing:.28em}
+body.rajotto-intro-playing>canvas{animation:rajotto-world 7s ease-in-out both;filter:saturate(1.18) contrast(1.06)}
+#rajotto-intro.ri-out{animation:rajotto-out .9s ease forwards;pointer-events:none}
+@keyframes rajotto-rise{from{opacity:0;transform:translateY(48px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rajotto-sweep{from{transform:translateX(-8%) scale(1.02)}to{transform:translateX(8%) scale(1.08)}}
+@keyframes rajotto-glow{from{filter:brightness(.9)}to{filter:brightness(1.18)}}
+@keyframes rajotto-button{to{opacity:1;transform:none}}
+@keyframes rajotto-world{0%{transform:scale(1.12) translate3d(1.5%,1%,0)}55%{transform:scale(1.04) translate3d(-.5%,0,0)}100%{transform:scale(1) translate3d(0,0,0)}}
+@keyframes rajotto-out{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#rajotto-intro:before,#rajotto-intro .ri-title,body.rajotto-intro-playing>canvas{animation:none}#rajotto-intro .ri-start{animation:none;opacity:1;transform:none}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
-</head><body>
+</head><body class="rajotto-intro-playing">
+<div id="rajotto-intro" role="dialog" aria-label="রাজত্ব গেমের সিনেমাটিক ইন্ট্রো">
+<button class="ri-skip" type="button" id="rajotto-skip">SKIP INTRO ↗</button>
+<div class="ri-content"><div class="ri-kicker">WELCOME TO THE STREETS</div><div class="ri-title">রাজত্ব</div><div class="ri-brand">RAJOTTO</div><div class="ri-line"></div><div class="ri-tag">ঢাকার রাস্তায়, তোমার নিজের রাজত্ব।</div><button class="ri-start" type="button" id="rajotto-start">গেম শুরু করুন</button></div>
+<div class="ri-bottom">A BANGLADESHI OPEN WORLD EXPERIENCE</div></div>
 <div id="hud" class="b"></div><canvas id="map" width="130" height="130"></canvas><div id="say" class="b"></div>
 <div id="pad"><div style="text-align:center"><button data-k="u">▲</button><br><button data-k="l">◀</button><button data-k="d">▼</button><button data-k="r">▶</button></div>
 <div style="text-align:right"><button id="bW">আবহাওয়া</button><button id="bT">+৩ ঘণ্টা</button><br><button data-k="s">দৌড়</button><button id="bX">ঘুষি</button><button id="bC">ডাকুন</button><button id="bM">মিউজিক</button><button id="bV">ক্যামেরা</button><button id="bH">হর্ন</button><button id="bE">কথা</button><button id="bF">গাড়ি</button></div></div>
@@ -1232,4 +1259,5 @@ if(sayT>0&&(sayT-=dt)<=0)$('say').style.display='none';
 $('hud').innerHTML=`<b>${String(hour|0).padStart(2,'0')}:${String(hour%1*60|0).padStart(2,'0')}</b> ${part(hour)} · ${WX[wx]}<br>খাবার ${food|0}%<br>${drive?drive.type+' '+Math.abs(speed*3.6|0)+' km/h':'হাঁটছেন'}${job?'<br>পার্সেল: '+job.name:''}`;
 mm.clearRect(0,0,130,130);const P=(q,c,r)=>{mm.fillStyle=c;mm.fillRect(65+q.x*.33-r/2,65+q.z*.33-r/2,r,r)};mm.fillStyle='#9a948a';for(let i=0;i<9;i++){const c=65+(-H+i*S)*.33;mm.fillRect(c-1,4,2,122);mm.fillRect(4,c-1,122,2)}cars.forEach(c=>P(c.g.position,'#8fd',3));if(job)P(job,'#ffe600',8);P(p,'#ff5a3c',7);if(!DHK.inCore(p.x,p.z))DHK.mini(mm);
 stream(p,1);if(big.style.display!='none')drawMap();$('loc').textContent=DHK.areaName(p.x,p.z);extra(dt);audio(dt);night2();X.update(dt);worldTick(dt);lifeTick(dt);GTA.tick(dt);draw3d()})();
-</script></body></html>
+</script>
+<script>(()=>{const intro=document.getElementById('rajotto-intro');if(!intro)return;const close=()=>{intro.classList.add('ri-out');document.body.classList.remove('rajotto-intro-playing');setTimeout(()=>intro.remove(),950)};document.getElementById('rajotto-start').addEventListener('click',close);document.getElementById('rajotto-skip').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro.isConnected)close()})})();</script></body></html>
